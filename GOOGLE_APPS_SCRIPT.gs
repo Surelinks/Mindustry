@@ -23,10 +23,14 @@ const SHEET_NAME_REG      = 'Registrations';
 const SHEET_NAME_WAITLIST = 'Waitlist';
 const SHEET_NAME_TICKETS  = 'Ticket Clicks';
 
+// ← PASTE YOUR GOOGLE SHEET ID HERE
+// Find it in your sheet URL: docs.google.com/spreadsheets/d/THIS_PART/edit
+const SPREADSHEET_ID = '1qpubcPFW5O8kPvu9LhGTWNMAH6YsHgbszpYT1HwitzQ';
+
 function doPost(e) {
   try {
     const data = JSON.parse(e.postData.contents);
-    const ss   = SpreadsheetApp.getActiveSpreadsheet();
+    const ss   = SpreadsheetApp.openById(SPREADSHEET_ID);
 
     if (data.type === 'registration') {
       const sheet = getOrCreateSheet(ss, SHEET_NAME_REG, [

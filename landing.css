@@ -1497,8 +1497,8 @@ select option { background: var(--surface-2); color: var(--cream); }
   /* Hero: stack text above logo */
   .hero-split {
     grid-template-columns: 1fr;
-    padding-top: clamp(110px, 18vw, 152px);
-    padding-bottom: clamp(60px, 8vw, 88px);
+    padding-top: clamp(100px, 16vw, 136px);
+    padding-bottom: clamp(48px, 6vw, 72px);
     text-align: center;
   }
 
@@ -1525,7 +1525,7 @@ select option { background: var(--surface-2); color: var(--cream); }
   .meta-item:nth-child(4) { border-top: 1px solid var(--border); }
 
   /* Hero flyer */
-  .hero-flyer-wrap { width: clamp(160px, 44vw, 280px); }
+  .hero-flyer-wrap { width: clamp(160px, 34vw, 240px); }
 
   /* Speaker */
   .speaker-inner { grid-template-columns: 1fr; }
@@ -1551,22 +1551,69 @@ select option { background: var(--surface-2); color: var(--cream); }
 /* ── MOBILE  ≤ 560px ───────────────────────────────────────── */
 @media (max-width: 560px) {
   .bp-md { display: none; }
+  .topbar-link { display: none; }
 
-  /* Hero left column — full width, centered */
-  .hero-split { gap: 20px; }
+  /* ── HERO: compress everything to keep CTAs visible ── */
+  .hero-split {
+    gap: 14px;
+    padding-top: clamp(96px, 26vw, 116px);
+    padding-bottom: 40px;
+    text-align: center;
+  }
 
-  .hero-title { font-size: clamp(2.6rem, 11vw, 3.6rem); }
+  /* Flyer: smaller so title + CTAs fit in viewport */
+  .hero-flyer-wrap { width: min(46vw, 168px); }
 
+  /* Badge: scale down to match smaller flyer */
+  .hero-flyer-badge {
+    width: 48px;
+    height: 48px;
+    font-size: 0.58rem;
+    top: -8px;
+    left: -8px;
+  }
+
+  /* Hero left: tighten internal spacing */
+  .hero-left { gap: 12px; }
+
+  /* Title: smaller so 3 lines don't dominate */
+  .hero-title { font-size: clamp(1.9rem, 9vw, 2.4rem); }
+
+  /* Sub text: hidden on mobile — saves ~60px, CTAs stay visible */
+  .hero-sub { display: none; }
+
+  /* Countdown: compact */
+  .cd-block {
+    min-width: 40px;
+    padding: 8px 10px;
+  }
+  .cd-num   { font-size: clamp(1.1rem, 5vw, 1.4rem); }
+  .cd-label { font-size: 0.46rem; letter-spacing: 0.16em; }
+
+  /* CTAs: full width, stacked */
   .hero-actions {
     flex-direction: column;
     align-items: stretch;
     width: 100%;
-    max-width: 300px;
+    gap: 8px;
   }
 
-  .cd-block { min-width: 46px; padding: 10px 12px; }
+  .hero-actions .btn-primary,
+  .hero-actions .btn-ghost {
+    padding: 14px 16px;
+    font-size: 0.75rem;
+    width: 100%;
+    justify-content: center;
+  }
 
-  /* Tickets: single column on mobile */
+  .hero-trust { justify-content: center; font-size: 0.64rem; }
+
+  /* Eyebrow: smaller */
+  .eyebrow { font-size: 0.55rem; letter-spacing: 0.18em; }
+
+  /* ── OTHER SECTIONS ── */
+
+  /* Tickets: single column */
   .tickets-grid { grid-template-columns: 1fr; }
 
   /* Gallery */
@@ -1575,5 +1622,10 @@ select option { background: var(--surface-2); color: var(--cream); }
   .gallery-cell--wide,
   .gallery-cell--full { grid-column: span 2; aspect-ratio: 4 / 3; }
 
-  .topbar-link { display: none; }
+  /* Meta strip: single column on very small screens */
+  .meta-strip { grid-template-columns: 1fr 1fr; }
+
+  /* Speaker: tighten */
+  .speaker-name { font-size: clamp(2rem, 8vw, 2.6rem); }
+  .speaker-bio { font-size: 0.88rem; }
 }
