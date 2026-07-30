@@ -109,9 +109,23 @@ document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
 
 /* ── GALLERY — broken image fallback ───────────────────────── */
 document.querySelectorAll('.gallery-cell img').forEach(img => {
-  const markBroken = () => img.closest('.gallery-cell')?.classList.add('gallery-placeholder');
-  if (!img.complete || img.naturalWidth === 0) markBroken();
+  const cell = img.closest('.gallery-cell');
+  if (!cell) return;
+
+  const markBroken = () => cell.classList.add('gallery-placeholder');
+
+  // Only mark broken if image has *finished* loading with no content
+  // (complete=true + naturalWidth=0 means the src failed, not still loading)
+  if (img.complete && img.naturalWidth === 0) {
+    markBroken();
+  }
+
   img.addEventListener('error', markBroken);
+
+  // Safety: if image loads successfully, ensure placeholder class is not present
+  img.addEventListener('load', () => {
+    if (img.naturalWidth > 0) cell.classList.remove('gallery-placeholder');
+  });
 });
 
 /* ── DATA COLLECTION → GOOGLE SHEETS ───────────────────────── */
